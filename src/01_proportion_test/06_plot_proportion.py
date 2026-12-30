@@ -6,10 +6,12 @@ results = pd.read_csv("data/proportion_out/results_proportion_testing.csv")
 figure, axes = plt.subplots(2, 2, figsize=(9, 8))
 plots = axes.flatten()
 upper_freqs = [0.025, 0.05, 0.10, 0.20]
+standard_errors = [0.033, 0.038, 0.042, 0.036]
 
 for n_plot in range(len(upper_freqs)):
     plot = plots[n_plot]
     upper_freq = upper_freqs[n_plot]
+    standard_error = standard_errors[n_plot]
     range_results = results[results["max_freq"] == upper_freq]
     value_table = range_results.pivot(index="pop_right1", columns="pop_left1", values="f_value")
 
@@ -33,7 +35,8 @@ for n_plot in range(len(upper_freqs)):
     plot.axline((0, 0), slope=0.7, color="teal", linewidth=7, alpha=0.25,
                 label="truth: 0.70", zorder=1)
     plot.axline((0, 0), slope=proportion_a, color="black", linewidth=1.2,
-                label=f"estimate: {proportion_a:.2f}", zorder=2)
+                label=f"estimate: {proportion_a:.2f} ± {standard_error:.2f} (SE)",
+                zorder=2)
 
     plot.scatter(source_difference, target_difference, zorder=3)
 

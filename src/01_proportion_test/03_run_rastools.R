@@ -4,7 +4,7 @@ library(RAStools)
 f_blocks <- get_blockf(
   base_dir = "/home/josefina/PycharmProjects/PythonProject/RAS_exploration",
   frequency_files_list = "data/proportion_out/frequency_files_list.txt",
-  pop_def_file = "data/toy_out/pop_def.txt",
+  pop_def_file = "data/proportion_out/pop_def.txt",
   # How much A,B,T share rare alleles with R1, R2, R3, R4
   pop_left1 = "A,B,T",
   pop_right1 = "R1,R2,R3,R4",
@@ -23,4 +23,6 @@ f_blocks <- get_blockf(
 proportion_summary <- get_f_from_fblock(f_blocks, return_result = TRUE)
 proportion_summary
 
-write.csv(proportion_summary, "data/proportion_out/results_proportion_testing.csv", row.names = FALSE)
+write.csv(proportion_summary, "data/proportion_out/results_proportion_testing.csv",
+          row.names = FALSE)
+write.csv(f_blocks, "data/proportion_out/f_blocks.csv", row.names = FALSE)
