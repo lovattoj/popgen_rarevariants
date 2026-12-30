@@ -32,7 +32,7 @@ Steps 05–08 are only in experiment 01.
 RAStools is included as a submodule:
 
 ```bash
-git clone --recurse-submodules https://github.com/lovattoj/RAS_tools.git
+git clone --recurse-submodules https://github.com/lovattoj/popgen_rarevariants.git
 ```
 
 Install the R package from the `RAS_tools` folder.
