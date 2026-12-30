@@ -3,9 +3,9 @@ import numpy as np
 import tskit
 
 # Global parameters
-chromosomes = 4
+chromosomes = 10
 populations = ["OUT", "A", "B", "T", "R1", "R2", "R3", "R4"]
-tree_folder = os.path.join("data", "toy_out", "trees")
+tree_folder = os.path.join("data", "pipeline_out", "trees")
 
 # Each population, each chromosome: table with positions
 tables_per_population = {}
@@ -69,12 +69,12 @@ for chrom in range(1, chromosomes+1):
     position_rows.append(position_table)
 
 # Count files
-count_folder = os.path.join("data", "toy_out", "count")
+count_folder = os.path.join("data", "pipeline_out", "count")
 os.makedirs(count_folder, exist_ok=True)
 
 # Save SNPs positions
 all_positions = np.vstack(position_rows)
-positions_path = os.path.join("data", "toy_out", "position.txt")
+positions_path = os.path.join("data", "pipeline_out", "position.txt")
 np.savetxt(positions_path, all_positions, fmt="%d", delimiter=",")
 
 for population in populations:
