@@ -1,6 +1,5 @@
 .venv/
 .idea/
-RAS_tools/
 *.Rproj
 .Rproj.user/
 .Rhistory
