@@ -2,9 +2,9 @@ import os
 import numpy as np
 
 # Global parameters
-num_samples = 10
+num_samples = 20
 
-base_dir = os.path.join("data", "toy_out")
+base_dir = os.path.join("data", "proportion_out")
 count_dir = os.path.join(base_dir, "count")
 
 n_haplotypes = num_samples * 2
@@ -34,15 +34,14 @@ with open(frequency_list_path, "w") as file:
 # File with population used for ascertainment
 population_definition_path = os.path.join(base_dir, "pop_def.txt")
 with open(population_definition_path, "w") as file:
-    file.write("REF1:R1\n")
+    file.write("REF1:R2,R3\n")
 
 # Frequency ranges to select rare variants
 ascertainment_table_path = os.path.join(base_dir, "asc_freq_table.txt")
-with open(ascertainment_table_path, "w") as file:
-    step_size = 0.05
+upper_frequencies = [0.025, 0.05, 0.10, 0.20]
 
-    for step_number in range(1, 4):
-        upper_frequency = step_number * step_size
+with open(ascertainment_table_path, "w") as file:
+    for upper_frequency in upper_frequencies:
         file.write(f"0\t{upper_frequency:.3f}\n")
 
 # Sanity check

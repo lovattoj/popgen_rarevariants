@@ -1,0 +1,9 @@
+data/pipeline_out/position.txt	CHR,POS
+data/pipeline_out/count/OUT.freq.txt	OUTGROUP(1)
+data/pipeline_out/count/A.frac.txt	A~num(40),A~deno(40)
+data/pipeline_out/count/B.frac.txt	B~num(40),B~deno(40)
+data/pipeline_out/count/T.frac.txt	T~num(40),T~deno(40)
+data/pipeline_out/count/R1.frac.txt	R1~num(40),R1~deno(40)
+data/pipeline_out/count/R2.frac.txt	R2~num(40),R2~deno(40)
+data/pipeline_out/count/R3.frac.txt	R3~num(40),R3~deno(40)
+data/pipeline_out/count/R4.frac.txt	R4~num(40),R4~deno(40)
